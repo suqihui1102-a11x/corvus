@@ -1,0 +1,127 @@
+{
+  "manifestVersion": 2,
+  "id": "corvus",
+  "name": "Corvus",
+  "version": "0.6.0",
+  "description": "Zero-vector local memory, cross-agent session recall, Dreaming consolidation, and Feishu frontline plugin for Orca.",
+  "engines": {
+    "orca": ">=1.4.276"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "workspace:write" },
+    { "kind": "workspace:create" },
+    { "kind": "history:read" },
+    { "kind": "agent:read" },
+    { "kind": "agent:launch" },
+    { "kind": "storage:own" },
+    { "kind": "settings:own" },
+    { "kind": "secrets:own" },
+    { "kind": "automation:read" },
+    { "kind": "automation:write" },
+    { "kind": "notifications:show" }
+  ],
+  "contributes": {
+    "mcpServers": [
+      {
+        "name": "corvus-memory",
+        "url": "http://127.0.0.1:43917/mcp"
+      }
+    ],
+    "panels": [
+      {
+        "id": "corvus",
+        "title": "Corvus",
+        "icon": {
+          "path": "M21 6.5l-4.5 1.5c-1.8-2.2-5-3.2-8.5-2.5L3 8l5.5 2.5L4 19l7.5-3.5c2.8-.6 4.8-2.4 5.5-5l4-4z M10.5 11.5l3.5-1",
+          "viewBox": "0 0 24 24",
+          "mode": "stroke"
+        },
+        "entry": "panel/index.html"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "corvus-status",
+        "text": "Corvus",
+        "icon": "layers",
+        "tone": "neutral",
+        "tooltip": "Corvus local memory, Dreaming, Feishu frontline, and embedded HTTP MCP server",
+        "command": "corvus.syncNow"
+      }
+    ],
+    "commands": [
+      {
+        "id": "corvus.syncNow",
+        "title": "Corvus: Sync Session Logs Now"
+      },
+      {
+        "id": "corvus.rebuildIndex",
+        "title": "Corvus: Rebuild FTS Index"
+      },
+      {
+        "id": "corvus.toggleBackfill",
+        "title": "Corvus: Pause / Resume History Backfill"
+      },
+      {
+        "id": "corvus.runDreaming",
+        "title": "Corvus: Run Dreaming Consolidation Now"
+      },
+      {
+        "id": "corvus.feishuPollNow",
+        "title": "Corvus: Poll Feishu Frontline Now"
+      }
+    ],
+    "events": [
+      { "on": "workspace.changed" },
+      { "on": "workspace.created" },
+      { "on": "workspace.removed" },
+      { "on": "agent.status.changed" }
+    ],
+    "settings": [
+      {
+        "key": "initialBackfillDays",
+        "title": "Initial Backfill Window (Days)",
+        "description": "Prioritize indexing sessions within the most recent N days before slowly backfilling older logs.",
+        "type": "integer",
+        "default": 30,
+        "minimum": 1,
+        "maximum": 3650
+      },
+      {
+        "key": "autoIndexEnabled",
+        "title": "Enable Background Session Indexing",
+        "description": "Automatically scan Codex, Claude Code, and Antigravity local transcripts into L0 FTS5 index.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "dataDir",
+        "title": "Corvus Data Directory",
+        "description": "Override local storage directory (leave empty to use ~/.corvus).",
+        "type": "string",
+        "default": "",
+        "placeholder": "~/.corvus"
+      },
+      {
+        "key": "notesDir",
+        "title": "Local Markdown Notes Directory",
+        "description": "Optional local directory of Markdown notes to index read-only into the personal layer (leave empty to disable).",
+        "type": "string",
+        "default": "",
+        "placeholder": "~/Notes"
+      },
+      {
+        "key": "larkCliPath",
+        "title": "Feishu lark-cli Path",
+        "description": "Optional absolute path to lark-cli when Orca GUI PATH does not include nvm/Homebrew.",
+        "type": "string",
+        "default": "",
+        "placeholder": "/opt/homebrew/bin/lark-cli"
+      }
+    ]
+  }
+}

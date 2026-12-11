@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Corvus · 一页纸</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="cv">
+    <header id="mast" class="mast"></header>
+    <nav id="lens" class="lens" aria-label="视图"></nav>
+    <main id="view" class="scroll"></main>
+    <div id="overlay"></div>
+    <div id="palette"></div>
+    <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

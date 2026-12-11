@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="banner-dark-title banner-dark-desc">
+  <title id="banner-dark-title">Corvus — Zero-Vector Local Memory &amp; Feishu Frontline for Orca</title>
+  <desc id="banner-dark-desc">Dark pine-soot ink and cinnabar seal banner featuring the Corvus geometric raven emblem, bilingual subtitle, and architecture highlights.</desc>
+  <defs>
+    <linearGradient id="darkBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1C1915"/>
+      <stop offset="55%" stop-color="#161410"/>
+      <stop offset="100%" stop-color="#100E0B"/>
+    </linearGradient>
+    <radialGradient id="darkMedallion" cx="38%" cy="30%" r="74%">
+      <stop offset="0%" stop-color="#312B22"/>
+      <stop offset="60%" stop-color="#221E18"/>
+      <stop offset="100%" stop-color="#16130F"/>
+    </radialGradient>
+    <linearGradient id="wingDark" x1="20%" y1="12%" x2="86%" y2="88%">
+      <stop offset="0%" stop-color="#F6F1E6"/>
+      <stop offset="58%" stop-color="#EAE1CE"/>
+      <stop offset="100%" stop-color="#D3C7B0"/>
+    </linearGradient>
+    <linearGradient id="wingShadeD" x1="15%" y1="20%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#C2B69E"/>
+      <stop offset="100%" stop-color="#9E927C"/>
+    </linearGradient>
+    <linearGradient id="topStripeDark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E5694F" stop-opacity="0.9"/>
+      <stop offset="28%" stop-color="#E5694F" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#6DC2AC" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#ECE5D5" stop-opacity="0.08"/>
+    </linearGradient>
+    <clipPath id="cardClipDark">
+      <rect x="8" y="8" width="1184" height="304" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <!-- Pine-soot dark ink frame -->
+  <g clip-path="url(#cardClipDark)">
+    <rect x="8" y="8" width="1184" height="304" fill="url(#darkBg)"/>
+    <rect x="8" y="8" width="1184" height="4" fill="url(#topStripeDark)"/>
+    <path d="M 30 46 L 30 30 L 46 30 M 1154 30 L 1170 30 L 1170 46 M 30 274 L 30 290 L 46 290 M 1154 290 L 1170 290 L 1170 274" fill="none" stroke="#ECE5D5" stroke-opacity="0.22" stroke-width="1.2"/>
+    <circle cx="158" cy="160" r="118" fill="none" stroke="#ECE5D5" stroke-opacity="0.05" stroke-width="1"/>
+    <circle cx="158" cy="160" r="96" fill="none" stroke="#ECE5D5" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="3 5"/>
+  </g>
+  <rect x="8" y="8" width="1184" height="304" rx="18" fill="none" stroke="#ECE5D5" stroke-opacity="0.14" stroke-width="1.2"/>
+
+  <!-- Left Raven Emblem -->
+  <g transform="translate(158, 160)">
+    <path d="M -59 59 A 84 84 0 0 1 0 -84" fill="none" stroke="#6DC2AC" stroke-width="2" stroke-linecap="round" stroke-opacity="0.78"/>
+    <circle cx="0" cy="0" r="74" fill="url(#darkMedallion)" stroke="#ECE5D5" stroke-opacity="0.2" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="66" fill="none" stroke="#ECE5D5" stroke-opacity="0.1" stroke-width="1"/>
+    <!-- Cinnabar orb cleanly nested inside inner ring -->
+    <circle cx="33" cy="-44" r="6.8" fill="#E5694F"/>
+    <circle cx="33" cy="-44" r="10.2" fill="none" stroke="#E5694F" stroke-opacity="0.4" stroke-width="1"/>
+    <!-- Geometric Raven Silhouette -->
+    <g transform="translate(-89.6, -89.6) scale(0.7)">
+      <path d="M 57 177 C 71 136 93 102 126 83 C 138 76 151 75 162 81 C 166 83 170 85 174 86 L 201 93 C 190 99 180 103 170 104 C 170 124 162 145 147 160 C 132 174 111 182 88 182 L 73 190 L 82 176 L 57 177 Z" fill="url(#wingDark)"/>
+      <path d="M 79 167 C 96 138 117 118 147 110 C 137 132 123 151 104 166 Z" fill="url(#wingShadeD)"/>
+      <path d="M 88 164 C 106 141 124 126 146 117" fill="none" stroke="#18140F" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.62"/>
+      <path d="M 101 167 C 115 151 128 139 143 130" fill="none" stroke="#18140F" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.46"/>
+      <path d="M 171 95 L 195 94" fill="none" stroke="#18140F" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.48"/>
+      <circle cx="155" cy="91" r="5.2" fill="#18140F"/>
+      <circle cx="156.8" cy="89.4" r="1.5" fill="#FFFDF8" fill-opacity="0.9"/>
+    </g>
+  </g>
+
+  <!-- Center Editorial Typography -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">
+    <!-- Eyebrow -->
+    <g font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="2.2" fill="#9E9480">
+      <circle cx="294" cy="79" r="3.5" fill="#6DC2AC"/>
+      <text x="307" y="83">ORCA TRUSTED-WORKER PLUGIN  ·  v0.6.0</text>
+    </g>
+
+    <!-- Serif Wordmark -->
+    <text x="290" y="152" font-family="ui-serif, 'New York', 'Songti SC', 'Noto Serif CJK SC', Georgia, serif" font-size="66" font-weight="600" letter-spacing="1.5" fill="#ECE5D5">Corvus</text>
+
+    <!-- Primary Chinese & English Tagline -->
+    <text x="292" y="196" font-size="18.5" font-weight="600" fill="#DCD3BF">一页纸 · 墨与印  —  零向量多 Agent 共享记忆与飞书前线协作插件</text>
+    <text x="292" y="224" font-size="13.5" fill="#9E9480">Zero-Vector SQLite FTS5  ·  Cross-Agent Recall  ·  Frontier Pre-Work  ·  Human Write Gate</text>
+
+    <!-- Architectural Pillar Chips -->
+    <g transform="translate(292, 246)" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace" font-size="11.5" font-weight="500">
+      <rect x="0" y="0" width="156" height="28" rx="14" fill="#231F19" stroke="#ECE5D5" stroke-opacity="0.14"/>
+      <circle cx="15" cy="14" r="3.5" fill="#6DC2AC"/>
+      <text x="27" y="18" fill="#ECE5D5">Zero-Vector FTS5</text>
+
+      <rect x="168" y="0" width="126" height="28" rx="14" fill="#231F19" stroke="#ECE5D5" stroke-opacity="0.14"/>
+      <circle cx="183" cy="14" r="3.5" fill="#B2A893"/>
+      <text x="195" y="18" fill="#ECE5D5">0 npm Deps</text>
+
+      <rect x="306" y="0" width="150" height="28" rx="14" fill="#231F19" stroke="#ECE5D5" stroke-opacity="0.14"/>
+      <circle cx="321" cy="14" r="3.5" fill="#DFA64B"/>
+      <text x="333" y="18" fill="#ECE5D5">Local HTTP MCP</text>
+
+      <rect x="468" y="0" width="162" height="28" rx="14" fill="#261A17" stroke="#E5694F" stroke-opacity="0.42"/>
+      <circle cx="483" cy="14" r="3.5" fill="#E5694F"/>
+      <text x="495" y="18" fill="#F29580">Human Write Gate</text>
+    </g>
+  </g>
+
+  <!-- Right Divider & Traditional Cinnabar Seal Stamp (朱砂印) -->
+  <line x1="1012" y1="68" x2="1012" y2="252" stroke="#ECE5D5" stroke-opacity="0.11" stroke-width="1"/>
+  <g transform="translate(1090, 160) rotate(-3)">
+    <rect x="-42" y="-58" width="84" height="116" rx="8" fill="#E5694F" fill-opacity="0.09" stroke="#E5694F" stroke-width="2.2"/>
+    <rect x="-35" y="-51" width="70" height="102" rx="4" fill="none" stroke="#E5694F" stroke-opacity="0.48" stroke-width="1"/>
+    <text x="0" y="-10" text-anchor="middle" font-family="ui-serif, 'Songti SC', 'Noto Serif CJK SC', Georgia, serif" font-size="30" font-weight="700" fill="#E5694F">墨</text>
+    <line x1="-18" y1="5" x2="18" y2="5" stroke="#E5694F" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="0" y="38" text-anchor="middle" font-family="ui-serif, 'Songti SC', 'Noto Serif CJK SC', Georgia, serif" font-size="30" font-weight="700" fill="#E5694F">印</text>
+  </g>
+</svg>

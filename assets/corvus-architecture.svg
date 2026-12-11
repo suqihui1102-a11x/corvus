@@ -1,0 +1,284 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 670" width="1200" height="670" role="img" aria-labelledby="arch-light-title arch-light-desc">
+  <title id="arch-light-title">Corvus System Architecture (Light)</title>
+  <desc id="arch-light-desc">Three-tier horizontal architecture of Corvus showing L0 read-only sources, the single-writer Trusted Worker core with SSOT, SQLite FTS5, six engines, and four human-agent interfaces.</desc>
+  <defs>
+    <linearGradient id="bgPaper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCF9F2"/>
+      <stop offset="55%" stop-color="#F7F2E7"/>
+      <stop offset="100%" stop-color="#EFE7D8"/>
+    </linearGradient>
+    <linearGradient id="topBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#BC3D26" stop-opacity="0.88"/>
+      <stop offset="30%" stop-color="#BC3D26" stop-opacity="0.24"/>
+      <stop offset="60%" stop-color="#2A6B5C" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#1F1A13" stop-opacity="0.08"/>
+    </linearGradient>
+    <clipPath id="frameClip">
+      <rect x="8" y="8" width="1184" height="654" rx="18"/>
+    </clipPath>
+    <marker id="arrJade" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2A6B5C"/>
+    </marker>
+    <marker id="arrInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#5A5143"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#A86C14"/>
+    </marker>
+    <marker id="arrSeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#BC3D26"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Frame -->
+  <g clip-path="url(#frameClip)">
+    <rect x="8" y="8" width="1184" height="654" fill="url(#bgPaper)"/>
+    <rect x="8" y="8" width="1184" height="4" fill="url(#topBar)"/>
+    <path d="M 28 44 L 28 28 L 44 28 M 1156 28 L 1172 28 L 1172 44 M 28 626 L 28 642 L 44 642 M 1156 642 L 1172 642 L 1172 626" fill="none" stroke="#8C8371" stroke-opacity="0.35" stroke-width="1.2"/>
+  </g>
+  <rect x="8" y="8" width="1184" height="654" rx="18" fill="none" stroke="#322612" stroke-opacity="0.14" stroke-width="1.2"/>
+
+  <!-- Header -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif">
+    <circle cx="41" cy="39" r="3.2" fill="#2A6B5C"/>
+    <text x="52" y="43" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="2" fill="#8C8371">ARCHITECTURE  ·  ZERO-VECTOR SINGLE-WRITER RUNTIME</text>
+    <text x="36" y="70" font-family="ui-serif, 'New York', 'Songti SC', 'Noto Serif CJK SC', Georgia, serif" font-size="22" font-weight="600" fill="#1F1A13">Corvus 系统架构</text>
+    <text x="216" y="69" font-size="12.5" fill="#6F6656">L0 只读采集 → 单写者零向量内核 → 人机协作与安全审批边界</text>
+
+    <!-- Legend -->
+    <g transform="translate(766, 48)" font-size="11.5" fill="#5A5143">
+      <rect x="0" y="0" width="122" height="24" rx="12" fill="#FFFDF8" stroke="#322612" stroke-opacity="0.12"/>
+      <circle cx="14" cy="12" r="3.5" fill="#2A6B5C"/>
+      <text x="24" y="16">只读采集 / 检索</text>
+
+      <rect x="130" y="0" width="122" height="24" rx="12" fill="#FFFDF8" stroke="#322612" stroke-opacity="0.12"/>
+      <circle cx="144" cy="12" r="3.5" fill="#A86C14"/>
+      <text x="154" y="16">本地协议 / 控制</text>
+
+      <rect x="260" y="0" width="138" height="24" rx="12" fill="#FFFDF8" stroke="#BC3D26" stroke-opacity="0.28"/>
+      <circle cx="274" cy="12" r="3.5" fill="#BC3D26"/>
+      <text x="284" y="16" fill="#9E2F1B">安全护栏 / 人工审批</text>
+    </g>
+    <line x1="36" y1="84" x2="1164" y2="84" stroke="#322612" stroke-opacity="0.1" stroke-width="1"/>
+
+    <!-- ==================== TIER 1: L0 SOURCES ==================== -->
+    <text x="36" y="106" font-family="ui-serif, 'New York', Georgia, serif" font-size="13" font-weight="700" fill="#BC3D26">01</text>
+    <text x="58" y="106" font-size="12" font-weight="600" letter-spacing="1" fill="#5A5143">L0 原始事实源 · 只读增量采集与本地归档</text>
+
+    <!-- Card 1A -->
+    <g>
+      <rect x="36" y="116" width="364" height="66" rx="10" fill="#FFFDF8" stroke="#322612" stroke-opacity="0.13"/>
+      <rect x="36" y="128" width="3.5" height="42" rx="1.75" fill="#2A6B5C"/>
+      <text x="54" y="141" font-size="13.5" font-weight="600" fill="#1F1A13">多编码 Agent 本地会话</text>
+      <text x="54" y="164" font-size="11.5" fill="#6F6656">Codex · Claude Code · Antigravity · Pi（只读扫描）</text>
+    </g>
+
+    <!-- Card 1B -->
+    <g>
+      <rect x="418" y="116" width="364" height="66" rx="10" fill="#FFFDF8" stroke="#322612" stroke-opacity="0.13"/>
+      <rect x="418" y="128" width="3.5" height="42" rx="1.75" fill="#2A6B5C"/>
+      <text x="436" y="141" font-size="13.5" font-weight="600" fill="#1F1A13">本地 Markdown 笔记目录</text>
+      <text x="436" y="164" font-size="11.5" fill="#6F6656">按标题分段哈希增量索引 · 归入 personal 永久层</text>
+    </g>
+
+    <!-- Card 1C -->
+    <g>
+      <rect x="800" y="116" width="364" height="66" rx="10" fill="#FFFDF8" stroke="#322612" stroke-opacity="0.13"/>
+      <rect x="800" y="128" width="3.5" height="42" rx="1.75" fill="#A86C14"/>
+      <text x="818" y="141" font-size="13.5" font-weight="600" fill="#1F1A13">飞书双模式前线接入</text>
+      <text x="818" y="164" font-size="11.5" fill="#6F6656">lark-cli 退避轮询  /  app-ws 原生 WS + Protobuf</text>
+    </g>
+
+    <!-- ==================== TIER 2: TRUSTED WORKER CORE ==================== -->
+    <rect x="36" y="218" width="1128" height="296" rx="14" fill="#F2ECE0" fill-opacity="0.72" stroke="#5A5143" stroke-opacity="0.28" stroke-width="1.3" stroke-dasharray="5 4"/>
+
+    <!-- Connector Bus 1: Orthogonal L0 Intake Bus (Zero Crossings, crisp above Tier 2 border) -->
+    <g fill="none" stroke="#2A6B5C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="218" y1="182" x2="218" y2="198"/>
+      <line x1="600" y1="182" x2="600" y2="198"/>
+      <line x1="982" y1="182" x2="982" y2="198"/>
+      <line x1="218" y1="198" x2="982" y2="198"/>
+      <line x1="308" y1="198" x2="308" y2="253" marker-end="url(#arrJade)"/>
+    </g>
+    <circle cx="218" cy="198" r="2.8" fill="#2A6B5C"/>
+    <circle cx="308" cy="198" r="2.8" fill="#2A6B5C"/>
+    <circle cx="600" cy="198" r="2.8" fill="#2A6B5C"/>
+    <circle cx="982" cy="198" r="2.8" fill="#2A6B5C"/>
+    <rect x="466" y="188" width="112" height="20" rx="10" fill="#F4EFE3" stroke="#2A6B5C" stroke-opacity="0.32"/>
+    <text x="522" y="201.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2A6B5C">只读增量采集流</text>
+
+    <!-- Worker Title Bar -->
+    <text x="54" y="241" font-family="ui-serif, 'New York', Georgia, serif" font-size="13" font-weight="700" fill="#BC3D26">02</text>
+    <text x="76" y="241" font-size="12.5" font-weight="600" letter-spacing="0.8" fill="#1F1A13">Corvus Trusted Worker 核心层</text>
+    <g transform="translate(812, 226)" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace" font-size="10.5" font-weight="600">
+      <rect x="0" y="0" width="128" height="22" rx="11" fill="#FFFDF8" stroke="#322612" stroke-opacity="0.14"/>
+      <text x="64" y="14.5" text-anchor="middle" fill="#5A5143">单写者 writer.lock</text>
+      <rect x="136" y="0" width="90" height="22" rx="11" fill="#FFFDF8" stroke="#322612" stroke-opacity="0.14"/>
+      <text x="181" y="14.5" text-anchor="middle" fill="#2A6B5C">Node 24</text>
+      <rect x="234" y="0" width="100" height="22" rx="11" fill="#FFFDF8" stroke="#322612" stroke-opacity="0.14"/>
+      <text x="284" y="14.5" text-anchor="middle" fill="#1F1A13">0 npm Deps</text>
+    </g>
+
+    <!-- Row 2-Top: Ingestion -> SSOT/FTS5 <-> 6 Core Engines -->
+    <!-- Box 2A: Collector & Archive -->
+    <g>
+      <rect x="54" y="258" width="278" height="106" rx="10" fill="#FFFDF8" stroke="#322612" stroke-opacity="0.14"/>
+      <text x="70" y="282" font-size="13.5" font-weight="600" fill="#1F1A13">采集、脱敏与归档</text>
+      <text x="70" y="301" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="10.5" fill="#2A6B5C">CollectorManager · FeishuArchive</text>
+      <line x1="70" y1="312" x2="316" y2="312" stroke="#322612" stroke-opacity="0.08"/>
+      <text x="70" y="331" font-size="11.5" fill="#5A5143">• Secrets Redact 写入与回读脱敏</text>
+      <text x="70" y="350" font-size="11.5" fill="#5A5143">• 增量游标持久化 · 会话去重与归档</text>
+    </g>
+
+    <!-- Arrow 2A -> 2B -->
+    <line x1="332" y1="311" x2="357" y2="311" stroke="#2A6B5C" stroke-width="1.6" marker-end="url(#arrJade)"/>
+
+    <!-- Box 2B: SSOT & SQLite FTS5 -->
+    <g>
+      <rect x="362" y="258" width="312" height="106" rx="10" fill="#FFFDF8" stroke="#2A6B5C" stroke-opacity="0.4" stroke-width="1.3"/>
+      <text x="378" y="282" font-size="13.5" font-weight="600" fill="#1F1A13">SSOT 事实源 &amp; SQLite FTS5</text>
+      <text x="378" y="301" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="10.5" fill="#6F6656">events.jsonl · kb/**/*.md · fts.db</text>
+      <!-- Two sub-chips -->
+      <rect x="378" y="313" width="136" height="39" rx="7" fill="#F5EFE3" stroke="#322612" stroke-opacity="0.1"/>
+      <text x="388" y="330" font-size="11" font-weight="600" fill="#1F1A13">SSOT 唯一真相</text>
+      <text x="388" y="345" font-size="10" fill="#6F6656">追加账本 · 实体 MD</text>
+
+      <rect x="522" y="313" width="136" height="39" rx="7" fill="#EAF4F0" stroke="#2A6B5C" stroke-opacity="0.24"/>
+      <text x="532" y="330" font-size="11" font-weight="600" fill="#2A6B5C">零向量 FTS5 索引</text>
+      <text x="532" y="345" font-size="10" fill="#3B6E60">CJK 2g / ASCII 3g</text>
+    </g>
+
+    <!-- Arrow 2B <-> 2C -->
+    <line x1="679" y1="311" x2="699" y2="311" stroke="#5A5143" stroke-width="1.6" marker-start="url(#arrInk)" marker-end="url(#arrInk)"/>
+
+    <!-- Box 2C: 6 Core Engines (3x2 grid) -->
+    <g>
+      <rect x="704" y="258" width="442" height="106" rx="10" fill="#FFFDF8" stroke="#322612" stroke-opacity="0.14"/>
+      <text x="720" y="281" font-size="13.5" font-weight="600" fill="#1F1A13">核心引擎群</text>
+      <text x="1130" y="280" text-anchor="end" font-size="10.5" fill="#8C8371">分流 · 监督 · 整理 · 简报 · 度量 · 护栏</text>
+      <!-- Row 1 pills -->
+      <g font-size="11" font-weight="500" fill="#1F1A13">
+        <rect x="720" y="292" width="132" height="28" rx="6" fill="#F7F2E7" stroke="#322612" stroke-opacity="0.12"/>
+        <text x="786" y="310" text-anchor="middle">Triage 三档分流</text>
+        <rect x="859" y="292" width="132" height="28" rx="6" fill="#F7F2E7" stroke="#322612" stroke-opacity="0.12"/>
+        <text x="925" y="310" text-anchor="middle">Frontier 预研监督</text>
+        <rect x="998" y="292" width="132" height="28" rx="6" fill="#F7F2E7" stroke="#322612" stroke-opacity="0.12"/>
+        <text x="1064" y="310" text-anchor="middle">Dreaming 熔断整理</text>
+      </g>
+      <!-- Row 2 pills -->
+      <g font-size="11" font-weight="500" fill="#1F1A13">
+        <rect x="720" y="326" width="132" height="28" rx="6" fill="#F7F2E7" stroke="#322612" stroke-opacity="0.12"/>
+        <text x="786" y="344" text-anchor="middle">Digest 定时简报</text>
+        <rect x="859" y="326" width="132" height="28" rx="6" fill="#F7F2E7" stroke="#322612" stroke-opacity="0.12"/>
+        <text x="925" y="344" text-anchor="middle">Metrics 北极星</text>
+        <rect x="998" y="326" width="132" height="28" rx="6" fill="#FDF2EF" stroke="#BC3D26" stroke-opacity="0.28"/>
+        <text x="1064" y="344" text-anchor="middle" fill="#9E2F1B">Guardrails L1/L2</text>
+      </g>
+    </g>
+
+    <!-- Internal Worker Bus (Row 2-Top <-> Row 2-Bottom, Zero Crossings) -->
+    <g fill="none" stroke="#5A5143" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round">
+      <line x1="518" y1="364" x2="518" y2="381"/>
+      <line x1="925" y1="364" x2="925" y2="381"/>
+      <line x1="179" y1="381" x2="1021" y2="381"/>
+      <line x1="179" y1="381" x2="179" y2="394" marker-end="url(#arrInk)"/>
+      <line x1="600" y1="381" x2="600" y2="394" marker-end="url(#arrInk)"/>
+      <line x1="1021" y1="381" x2="1021" y2="394" marker-end="url(#arrInk)"/>
+    </g>
+    <circle cx="518" cy="381" r="2.6" fill="#5A5143"/>
+    <circle cx="925" cy="381" r="2.6" fill="#5A5143"/>
+
+    <!-- Row 2-Bottom: 3 Protocol & Safety Gateways -->
+    <!-- Gateway 1: Panel IPC -->
+    <g>
+      <rect x="54" y="399" width="250" height="98" rx="10" fill="#FFFDF8" stroke="#322612" stroke-opacity="0.14"/>
+      <rect x="68" y="399" width="222" height="3" rx="1.5" fill="#2A6B5C" fill-opacity="0.8"/>
+      <text x="70" y="424" font-size="13.5" font-weight="600" fill="#1F1A13">Panel IPC 通道</text>
+      <text x="70" y="444" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="10.5" fill="#2A6B5C">Host RPC · 实时事件推送</text>
+      <text x="70" y="466" font-size="11.5" fill="#6F6656">严格 CSP 沙箱 · 多账号切号清零</text>
+      <text x="70" y="484" font-size="11.5" fill="#6F6656">审批 Write Gate &amp; CLI 短码</text>
+    </g>
+
+    <!-- Gateway 2: Embedded HTTP MCP & CLI Control Plane -->
+    <g>
+      <rect x="322" y="399" width="556" height="98" rx="10" fill="#FFFDF8" stroke="#A86C14" stroke-opacity="0.34" stroke-width="1.2"/>
+      <rect x="336" y="399" width="528" height="3" rx="1.5" fill="#A86C14" fill-opacity="0.8"/>
+      <text x="338" y="424" font-size="13.5" font-weight="600" fill="#1F1A13">内嵌 HTTP MCP &amp; CLI 控制面</text>
+      <text x="862" y="423" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="10.5" fill="#A86C14">127.0.0.1:43917 · Host/Origin 防重绑定</text>
+      <rect x="338" y="438" width="256" height="45" rx="7" fill="#F7F2E7" stroke="#322612" stroke-opacity="0.1"/>
+      <text x="350" y="456" font-size="11.5" font-weight="600" fill="#1F1A13">防回声室与注入隔离</text>
+      <text x="350" y="473" font-size="10.5" fill="#6F6656">QuoteVerify 核验 · &lt;untrusted-history&gt;</text>
+
+      <rect x="606" y="438" width="256" height="45" rx="7" fill="#F7F2E7" stroke="#322612" stroke-opacity="0.1"/>
+      <text x="618" y="456" font-size="11.5" font-weight="600" fill="#1F1A13">单连接 CLI 鉴权与短码挑战</text>
+      <text x="618" y="473" font-size="10.5" fill="#6F6656">Keep-Alive 探活 · 写操作 6 位短码</text>
+    </g>
+
+    <!-- Gateway 3: Write Gate & TOTP Remote -->
+    <g>
+      <rect x="896" y="399" width="250" height="98" rx="10" fill="#FFFDF8" stroke="#BC3D26" stroke-opacity="0.38" stroke-width="1.2"/>
+      <rect x="910" y="399" width="222" height="3" rx="1.5" fill="#BC3D26" fill-opacity="0.85"/>
+      <text x="912" y="424" font-size="13.5" font-weight="600" fill="#9E2F1B">Write Gate &amp; TOTP 远控</text>
+      <text x="912" y="444" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="10.5" fill="#BC3D26">outbound.audit · RFC 6238</text>
+      <text x="912" y="466" font-size="11.5" fill="#6F6656">异步外发提案 · 版本锁与身份复核</text>
+      <text x="912" y="484" font-size="11.5" fill="#6F6656">5 分钟回执确认 · 防重放动态口令</text>
+    </g>
+
+    <!-- ==================== CONNECTOR BUS 2: 4 PARALLEL VERTICAL CHANNELS ==================== -->
+    <!-- Channel 1: Panel IPC <-> HTML Sidebar -->
+    <line x1="170" y1="503" x2="170" y2="555" stroke="#2A6B5C" stroke-width="1.6" marker-start="url(#arrJade)" marker-end="url(#arrJade)"/>
+    <rect x="180" y="520" width="70" height="19" rx="9.5" fill="#FFFDF8" stroke="#2A6B5C" stroke-opacity="0.3"/>
+    <text x="215" y="533" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="10" fill="#2A6B5C">Host RPC</text>
+
+    <!-- Channel 2: MCP <-> Orca Agents -->
+    <line x1="457" y1="503" x2="457" y2="555" stroke="#A86C14" stroke-width="1.6" marker-start="url(#arrAmber)" marker-end="url(#arrAmber)"/>
+    <rect x="467" y="520" width="96" height="19" rx="9.5" fill="#FFFDF8" stroke="#A86C14" stroke-opacity="0.32"/>
+    <text x="515" y="533" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="10" fill="#A86C14">HTTP MCP</text>
+
+    <!-- Channel 3: CLI Control <-> Local CLI -->
+    <line x1="743" y1="503" x2="743" y2="555" stroke="#A86C14" stroke-width="1.6" marker-start="url(#arrAmber)" marker-end="url(#arrAmber)"/>
+    <rect x="753" y="520" width="102" height="19" rx="9.5" fill="#FFFDF8" stroke="#A86C14" stroke-opacity="0.32"/>
+    <text x="804" y="533" text-anchor="middle" font-size="10" font-weight="600" fill="#A86C14">Bearer + 短码</text>
+
+    <!-- Channel 4: Write Gate <-> Feishu Remote -->
+    <line x1="1030" y1="503" x2="1030" y2="555" stroke="#BC3D26" stroke-width="1.6" marker-start="url(#arrSeal)" marker-end="url(#arrSeal)"/>
+    <rect x="1040" y="520" width="100" height="19" rx="9.5" fill="#FDF2EF" stroke="#BC3D26" stroke-opacity="0.34"/>
+    <text x="1090" y="533" text-anchor="middle" font-size="10" font-weight="600" fill="#BC3D26">TOTP 二次确认</text>
+
+    <!-- ==================== TIER 3: HUMAN-AGENT INTERFACES ==================== -->
+    <text x="36" y="546" font-family="ui-serif, 'New York', Georgia, serif" font-size="13" font-weight="700" fill="#BC3D26">03</text>
+    <text x="58" y="546" font-size="12" font-weight="600" letter-spacing="1" fill="#5A5143">人机协作入口</text>
+
+    <!-- Card 3A: Native HTML Panel -->
+    <g>
+      <rect x="36" y="560" width="268" height="82" rx="10" fill="#FFFDF8" stroke="#322612" stroke-opacity="0.14"/>
+      <text x="52" y="584" font-size="13.5" font-weight="600" fill="#1F1A13">墨与印原生 HTML 侧栏</text>
+      <text x="52" y="605" font-size="11.5" fill="#5A5143">此刻 · 预研 · 记忆 · 设置</text>
+      <text x="52" y="625" font-size="11" fill="#8C8371">⌘K 命令面板 · 草稿签发与任务验收</text>
+    </g>
+
+    <!-- Card 3B: Orca Agents -->
+    <g>
+      <rect x="323" y="560" width="268" height="82" rx="10" fill="#FFFDF8" stroke="#322612" stroke-opacity="0.14"/>
+      <text x="339" y="584" font-size="13.5" font-weight="600" fill="#1F1A13">Orca 编码 Agent</text>
+      <text x="339" y="605" font-size="11.5" fill="#5A5143">13 枚 MCP 工具开箱自动接入</text>
+      <text x="339" y="625" font-size="11" fill="#8C8371">11 常驻 + 2 飞书按配置动态暴露</text>
+    </g>
+
+    <!-- Card 3C: Local CLI -->
+    <g>
+      <rect x="609" y="560" width="268" height="82" rx="10" fill="#FFFDF8" stroke="#322612" stroke-opacity="0.14"/>
+      <text x="625" y="584" font-size="13.5" font-weight="600" fill="#1F1A13">本地 CLI 控制面</text>
+      <text x="625" y="605" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="11.5" fill="#5A5143">bin/corvus.mjs</text>
+      <text x="625" y="625" font-size="11" fill="#8C8371">只读查询 · 写操作须侧栏 6 位短码</text>
+    </g>
+
+    <!-- Card 3D: Feishu Self-DM Remote -->
+    <g>
+      <rect x="896" y="560" width="268" height="82" rx="10" fill="#FFFDF8" stroke="#BC3D26" stroke-opacity="0.3"/>
+      <text x="912" y="584" font-size="13.5" font-weight="600" fill="#9E2F1B">飞书本人私聊远控</text>
+      <text x="912" y="605" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="11.5" fill="#5A5143">/corvus 指令集（lark-cli）</text>
+      <text x="912" y="625" font-size="11" fill="#8C8371">5 分钟回执 + 6 位动态口令二次确认</text>
+    </g>
+  </g>
+</svg>
